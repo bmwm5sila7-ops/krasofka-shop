@@ -1,0 +1,6 @@
+{
+  "name": "Sneaker Zone",
+  "description": "Zamonaviy va minimalist krossovkalar internet-do‘koni: erkaklar, ayollar va bolalar uchun kolleksiyalar, chegirmalar hamda qulay buyurtma berish.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
