@@ -33,6 +33,7 @@ export interface ColorOption {
   hex: string;
   secondaryHex: string;
   accentHex: string;
+  imageUrl: string;
 }
 
 export interface Product {
@@ -48,8 +49,6 @@ export interface Product {
   oldPrice?: number;
   sizes: number[];
   colors: ColorOption[];
-  imageUrl?: string;
-  vectorSilhouette?: 'runner' | 'court' | 'junior';
   shortDesc: string;
   fullDesc: string;
   specs: {

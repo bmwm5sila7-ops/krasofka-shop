@@ -90,30 +90,43 @@ export function ProductCard({
             )}
           </div>
 
-          {/* Color Swatches */}
+          {/* Color Selector (interactive only when multiple real colorway images exist) */}
           <div className="flex items-center justify-between gap-3 pt-1">
-            <div className="flex items-center gap-2" role="group" aria-label="Rang tanlash">
-              {product.colors.map((color) => {
-                const isSelected = color.id === activeColor.id;
-                return (
-                  <button
-                    key={color.id}
-                    type="button"
-                    onClick={() => setSelectedColorId(color.id)}
-                    title={color.name}
-                    aria-label={`Rang: ${color.name}`}
-                    aria-pressed={isSelected}
-                    className={`w-5 h-5 rounded-full border transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${
-                      isSelected
-                        ? 'ring-2 ring-zinc-950 ring-offset-2 scale-105 border-zinc-400'
-                        : 'border-zinc-300 hover:scale-105'
-                    }`}
-                    style={{ backgroundColor: color.hex }}
-                  />
-                );
-              })}
-            </div>
-            <span className="text-[11px] text-zinc-500 truncate">{activeColor.name}</span>
+            {product.colors.length > 1 ? (
+              <div className="flex items-center gap-2" role="group" aria-label="Rang tanlash">
+                {product.colors.map((color) => {
+                  const isSelected = color.id === activeColor.id;
+                  return (
+                    <button
+                      key={color.id}
+                      type="button"
+                      onClick={() => setSelectedColorId(color.id)}
+                      title={color.name}
+                      aria-label={`Rang: ${color.name}`}
+                      aria-pressed={isSelected}
+                      className={`w-5 h-5 rounded-full border transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${
+                        isSelected
+                          ? 'ring-2 ring-zinc-950 ring-offset-2 scale-105 border-zinc-400'
+                          : 'border-zinc-300 hover:scale-105'
+                      }`}
+                      style={{ backgroundColor: color.hex }}
+                    />
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="w-3.5 h-3.5 rounded-full border border-zinc-300 shrink-0"
+                  style={{ backgroundColor: activeColor.hex }}
+                  aria-hidden="true"
+                />
+                <span className="text-[11px] text-zinc-500">Yagona rang</span>
+              </div>
+            )}
+            <span className="text-[11px] font-medium text-zinc-600 truncate">
+              {activeColor.name}
+            </span>
           </div>
 
           {/* Size Quick Selector */}

@@ -140,26 +140,37 @@ export function ProductDetailModal({
                   <span className="font-semibold text-zinc-800">Rang</span>
                   <span className="text-zinc-500">{activeColor.name}</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  {product.colors.map((color) => {
-                    const isSelected = color.id === activeColor.id;
-                    return (
-                      <button
-                        key={color.id}
-                        type="button"
-                        onClick={() => setSelectedColorId(color.id)}
-                        aria-label={`Rang: ${color.name}`}
-                        aria-pressed={isSelected}
-                        className={`w-7 h-7 rounded-full border transition-transform ${
-                          isSelected
-                            ? 'ring-2 ring-zinc-950 ring-offset-2 scale-105 border-zinc-400'
-                            : 'border-zinc-300 hover:scale-105'
-                        }`}
-                        style={{ backgroundColor: color.hex }}
-                      />
-                    );
-                  })}
-                </div>
+                {product.colors.length > 1 ? (
+                  <div className="flex items-center gap-2.5">
+                    {product.colors.map((color) => {
+                      const isSelected = color.id === activeColor.id;
+                      return (
+                        <button
+                          key={color.id}
+                          type="button"
+                          onClick={() => setSelectedColorId(color.id)}
+                          aria-label={`Rang: ${color.name}`}
+                          aria-pressed={isSelected}
+                          className={`w-7 h-7 rounded-full border transition-transform ${
+                            isSelected
+                              ? 'ring-2 ring-zinc-950 ring-offset-2 scale-105 border-zinc-400'
+                              : 'border-zinc-300 hover:scale-105'
+                          }`}
+                          style={{ backgroundColor: color.hex }}
+                        />
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2 text-xs text-zinc-600">
+                    <span
+                      className="w-4 h-4 rounded-full border border-zinc-300"
+                      style={{ backgroundColor: activeColor.hex }}
+                      aria-hidden="true"
+                    />
+                    <span>Ushbu model faqat shu rangda taqdim etiladi</span>
+                  </div>
+                )}
               </div>
 
               {/* Size Selection */}
@@ -170,7 +181,7 @@ export function ProductDetailModal({
                     Tanlangan: {selectedSize}
                   </span>
                 </div>
-                <div className="grid grid-cols-6 gap-2">
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                   {product.sizes.map((size) => {
                     const isSelected = size === selectedSize;
                     return (

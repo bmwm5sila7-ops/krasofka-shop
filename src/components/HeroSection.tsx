@@ -1,4 +1,5 @@
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ImageOff } from 'lucide-react';
 import { HERO_IMAGE_PATH } from '../data/products';
 import { PageRoute } from '../types/store';
 
@@ -7,6 +8,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ onNavigate }: HeroSectionProps) {
+  const [heroImgError, setHeroImgError] = useState(false);
+
   return (
     <section className="bg-zinc-950 text-white border-b border-zinc-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -60,12 +63,27 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           {/* Right Flagship Imagery */}
           <div className="lg:col-span-7">
             <div className="relative w-full aspect-[16/9] lg:h-full lg:min-h-[400px] rounded-xl overflow-hidden bg-zinc-900 border border-zinc-800">
-              <img
-                src={HERO_IMAGE_PATH}
-                alt="AeroStride Obsidian Run 01 — Sneaker Zone flagman krossovkasi"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center"
-              />
+              {!heroImgError ? (
+                <img
+                  src={HERO_IMAGE_PATH}
+                  alt="AeroStride Obsidian Run 01 — Sneaker Zone flagman krossovkasi"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgError(true)}
+                  className="w-full h-full object-cover object-center"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-zinc-900">
+                  <div className="w-12 h-12 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-400 mb-3">
+                    <ImageOff className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <p className="font-display text-lg font-bold text-white">
+                    AeroStride Obsidian Run 01
+                  </p>
+                  <p className="text-xs text-zinc-400 mt-1">
+                    Sneaker Zone Studiya Flagman Modeli
+                  </p>
+                </div>
+              )}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"

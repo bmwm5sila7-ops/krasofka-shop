@@ -1,4 +1,5 @@
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ImageOff } from 'lucide-react';
 import { HERO_IMAGE_PATH } from '../data/products';
 import { PageRoute } from '../types/store';
 
@@ -7,6 +8,8 @@ interface AboutViewProps {
 }
 
 export function AboutView({ onNavigate }: AboutViewProps) {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-14">
       {/* Editorial Header */}
@@ -42,12 +45,23 @@ export function AboutView({ onNavigate }: AboutViewProps) {
 
         <div className="lg:col-span-6">
           <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-zinc-950 border border-zinc-200">
-            <img
-              src={HERO_IMAGE_PATH}
-              alt="Sneaker Zone studiya ko‘rinishi"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
+            {!imgError ? (
+              <img
+                src={HERO_IMAGE_PATH}
+                alt="Sneaker Zone studiya ko‘rinishi"
+                referrerPolicy="no-referrer"
+                onError={() => setImgError(true)}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-zinc-900">
+                <div className="w-11 h-11 rounded-xl bg-zinc-800 border border-zinc-700 flex items-center justify-center text-zinc-400 mb-3">
+                  <ImageOff className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <p className="font-display text-base font-bold text-white">Sneaker Zone</p>
+                <p className="text-xs text-zinc-400 mt-1">Studiya arxivi</p>
+              </div>
+            )}
           </div>
         </div>
       </div>
